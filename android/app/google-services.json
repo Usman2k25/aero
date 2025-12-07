@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "138164685456",
+    "firebase_url": "https://aero-77-default-rtdb.firebaseio.com",
+    "project_id": "aero-77",
+    "storage_bucket": "aero-77.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:138164685456:android:702da1291178c1e077a615",
+        "android_client_info": {
+          "package_name": "com.example.aero"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "138164685456-v7ljpgubnglf6ldo24apspjad027bc4l.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.aero",
+            "certificate_hash": "e2213128bca63a3bdf33f8ed040c64c5a1decd2d"
+          }
+        },
+        {
+          "client_id": "138164685456-s6rtb2tu1ges5c28jcsb8j8tv01kcd6f.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC3L1aQtUpPjp3dSC6sWNyvzbNW84KOR_Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "138164685456-s6rtb2tu1ges5c28jcsb8j8tv01kcd6f.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,2 @@
+{"flutter":{"platforms":{"android":{"default":{"projectId":"aero-77","appId":"1:138164685456:android:702da1291178c1e077a615","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"aero-77","configurations":{"android":"1:138164685456:android:702da1291178c1e077a615"}}}}},"firestore":{"rules":"firestore.rules","indexes":"firestore.indexes.json"}}
+

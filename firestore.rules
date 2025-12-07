@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Rides collection
+    match /rides/{rideId} {
+      // Allow read for all authenticated users
+      allow read: if request.auth != null;
+
+      // Allow create for authenticated users
+      allow create: if request.auth != null
+        && request.resource.data.createdBy == request.auth.uid;
+
+      // Allow update for ride creator or participants
+      allow update: if request.auth != null
+        && (resource.data.createdBy == request.auth.uid
+            || request.auth.uid in resource.data.participants);
+
+      // Allow delete only for ride creator
+      allow delete: if request.auth != null
+        && resource.data.createdBy == request.auth.uid;
+    }
+  }
+}
+

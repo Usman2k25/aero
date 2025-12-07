@@ -1,0 +1,81 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+Screenshots/Screenshot 2025-11-19 at 8.38.57 PM.png
+Screenshots/Screenshot 2025-11-19 at 8.39.13 PM.png
+Screenshots/Screenshot 2025-11-19 at 8.39.20 PM.png
+Screenshots/Screenshot 2025-11-19 at 8.39.23 PM.png
+Screenshots/Screenshot 2025-11-19 at 8.39.49 PM.png
+Screenshots/Screenshot 2025-11-19 at 8.39.53 PM.png
+Screenshots/Screenshot 2025-11-19 at 8.40.04 PM.png
+Screenshots/Screenshot 2025-11-19 at 8.40.07 PM.png
+Screenshots/Screenshot 2025-11-19 at 8.40.19 PM.png
+Screenshots/Screenshot 2025-11-19 at 8.40.22 PM.png
+Screenshots/Screenshot 2025-11-19 at 8.40.24 PM.png
+Screenshots/Screenshot 2025-11-19 at 8.41.12 PM.png
+Screenshots/Screenshot 2025-11-19 at 8.41.27 PM.png
+Screenshots/Screenshot 2025-11-19 at 8.41.33 PM.png
+Screenshots/Screenshot_20251119_202018.png
+Screenshots/Screenshot_20251119_202045.png
+Screenshots/Screenshot_20251119_202055.png
+Screenshots/Screenshot_20251119_202128.png
+Screenshots/Screenshot_20251119_202138.png
+Screenshots/Screenshot_20251119_202150.png
+Screenshots/Screenshot_20251119_202157.png
+Screenshots/Screenshot_20251119_202221.png
+Screenshots/Screenshot_20251119_202409.png
+Screenshots/Screenshot_20251119_202421.png
+Screenshots/Screenshot_20251119_202445.png
+Screenshots/Screenshot_20251119_202542.png
+Screenshots/Screenshot_20251119_202550.png
+Screenshots/Screenshot_20251119_202604.png
+Screenshots/Screenshot_20251119_202641.png
+Screenshots/Screenshot_20251119_202651.png
+Screenshots/Screenshot_20251119_202702.png
+Screenshots/Screenshot_20251119_203012.png
+Screenshots/Screenshot_20251119_203117.png
+Screenshots/Screenshot_20251119_203718.png
+Screenshots/Screenshot_20251119_203723.png
+Screenshots/Screenshot_20251119_203759.png
