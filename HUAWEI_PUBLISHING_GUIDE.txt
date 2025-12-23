@@ -1,0 +1,251 @@
+====================================================
+AERO APP - HUAWEI APPGALLERY PUBLISHING GUIDE
+====================================================
+
+YOUR APP DETAILS:
+- App Name: Aero
+- Package: com.example.aero
+- Version: 1.0.0+1
+- Description: Premium Ride Sharing App for Pakistan
+
+====================================================
+COMMANDS TO RUN (Copy and paste these exactly)
+====================================================
+
+STEP 1: Generate Keystore
+--------------------------
+Run this command in your terminal:
+
+chmod +x setup_release.sh && ./setup_release.sh
+
+This creates your signing key at ~/aero-release-key.jks
+
+IMPORTANT - SAVE THESE:
+Store Password: aero123456
+Key Password: aero123456
+Key Alias: aero
+
+
+STEP 2: Clean and Build Release APK
+------------------------------------
+cd /Users/usman/AndroidStudioProjects/aero
+
+flutter clean
+
+flutter pub get
+
+flutter build apk --release
+
+Your APK will be at:
+build/app/outputs/flutter-apk/app-release.apk
+
+
+STEP 3: Build AAB (Optional - for Google Play)
+-----------------------------------------------
+If you want AAB format instead:
+
+flutter build appbundle --release
+
+Output: build/app/outputs/bundle/release/app-release.aab
+
+
+====================================================
+HUAWEI APPGALLERY ACCOUNT SETUP
+====================================================
+
+1. Go to: https://developer.huawei.com/consumer/en/
+
+2. Click "Register" (Top right)
+
+3. Choose "Individual" account type
+
+4. Fill your details:
+   - Email: Your email
+   - Country: Pakistan
+   - Verify email
+
+5. Login and go to: AppGallery Connect
+   URL: https://developer.huawei.com/consumer/en/service/josp/agc/index.html
+
+6. Click "My Apps" → "Create App"
+
+7. Fill details:
+   - App name: Aero
+   - Package name: com.example.aero
+   - Category: Transportation
+   - Default language: English
+
+
+====================================================
+UPLOADING TO HUAWEI APPGALLERY
+====================================================
+
+After creating app:
+
+1. Go to "Version Information" → "Prepare"
+
+2. Upload app-release.apk (from step 2 above)
+
+3. Fill mandatory fields:
+
+   SOFTWARE INFORMATION:
+   - Version: 1.0.0
+   - Version details: Initial release
+
+   GRAPHIC INFORMATION:
+   - App icon: 512×512 PNG (required)
+   - Screenshots: At least 2 screenshots (540×960 to 1440×2560)
+
+   APP INFORMATION:
+   - Brief introduction: "Aero is a premium ride-sharing app for Pakistan"
+   - Description: "Aero connects riders with drivers across Pakistan. Safe, reliable, and affordable rides."
+   - Category: Transportation / Travel
+
+   PRIVACY STATEMENT:
+   - You MUST provide a privacy policy URL
+   - Use this free generator: https://www.privacypolicygenerator.info/
+   - Or create a simple one and host on GitHub Pages
+
+4. Fill "Test Information" (if asked):
+   - Test account: Not required
+   - Test instructions: "No special setup needed"
+
+5. Click "Submit for Review"
+
+6. Wait 1-3 business days for approval
+
+
+====================================================
+HOW TO TAKE SCREENSHOTS FOR STORE
+====================================================
+
+Option 1: From Android Studio
+1. Run app on emulator or connected phone
+2. Navigate to different screens
+3. Press Camera icon in Android Studio
+4. Save screenshots
+
+Option 2: From Real Phone
+1. Install app on Samsung S21
+2. Take screenshots (Power + Volume Down)
+3. Transfer to Mac via USB or Google Photos
+
+
+====================================================
+PRIVACY POLICY (REQUIRED)
+====================================================
+
+You MUST have a privacy policy. Here's the easiest way:
+
+1. Go to: https://www.privacypolicygenerator.info/
+
+2. Fill basic info:
+   - Company name: Aero
+   - Website/App name: Aero
+   - Type: Mobile App
+   - Platform: Android
+   - Country: Pakistan
+
+3. Select what data you collect:
+   ✓ Location data
+   ✓ User account info
+   ✓ Firebase services
+
+4. Generate and download
+
+5. Host it:
+   Option A: Create a GitHub Gist (public)
+   Option B: Host on Google Sites (free)
+   Option C: Create a simple website on 000webhost.com (free)
+
+6. Copy the public URL and paste in Huawei form
+
+
+====================================================
+ALTERNATIVE FREE STORES (If Huawei Rejects)
+====================================================
+
+1. SAMSUNG GALAXY STORE
+   - URL: https://seller.samsungapps.com/
+   - Registration: Free
+   - Upload: APK
+   - Review time: 3-5 days
+
+2. AMAZON APPSTORE
+   - URL: https://developer.amazon.com/apps-and-games
+   - Registration: Free
+   - Upload: APK
+   - Review time: 2-4 days
+
+3. XIAOMI GETAPPS
+   - URL: https://global.developer.mi.com/
+   - Registration: Free (but harder process)
+   - Upload: APK
+
+
+====================================================
+CHECKLIST BEFORE SUBMITTING
+====================================================
+
+✓ Keystore generated
+✓ APK built successfully
+✓ App icon is custom (not default Flutter)
+✓ Privacy policy URL ready
+✓ At least 2-5 screenshots ready
+✓ App description written (50-500 words)
+✓ Test account created (if needed)
+✓ App tested on real device
+
+
+====================================================
+IMPORTANT NOTES
+====================================================
+
+1. DO NOT change applicationId after publishing
+2. SAVE your keystore file and passwords securely
+3. For updates, increase versionCode in pubspec.yaml
+4. Huawei may ask for:
+   - Software copyright certificate (not required for first version)
+   - Content rating questionnaire (fill honestly)
+5. If rejected, they'll tell you why - fix and resubmit
+
+
+====================================================
+AFTER APPROVAL
+====================================================
+
+Your app will have:
+- Public store link like: appgallery.huawei.com/app/CXXXXXXXXX
+- Installable on all Huawei and Honor phones
+- Searchable in AppGallery app
+- Shareable link for your teacher
+
+Show this link to your sir as proof!
+
+
+====================================================
+NEED HELP?
+====================================================
+
+If build fails:
+1. Run: flutter doctor
+2. Fix any issues shown
+3. Try: flutter clean && flutter pub get
+4. Rebuild: flutter build apk --release
+
+If upload fails:
+- Check APK size (must be under 100MB for free accounts)
+- Verify package name matches
+- Ensure you filled all mandatory fields
+
+Common rejection reasons:
+- Missing privacy policy
+- Poor quality screenshots
+- Missing app description
+- Using copyrighted content without permission
+
+
+====================================================
+END OF GUIDE
+====================================================
+

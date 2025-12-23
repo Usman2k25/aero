@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/gestures.dart';
 import 'package:provider/provider.dart';
 import '../../providers/auth_provider.dart';
 import '../../theme/app_theme.dart';
@@ -19,12 +20,148 @@ class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _obscurePassword = true;
+  bool _hasShownPrivacyPolicy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Show privacy policy dialog after build
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_hasShownPrivacyPolicy) {
+        _showPrivacyPolicyDialog();
+      }
+    });
+  }
 
   @override
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
+  }
+
+  void _showPrivacyPolicyDialog() {
+    if (!mounted) return;
+
+    setState(() {
+      _hasShownPrivacyPolicy = true;
+    });
+
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => AlertDialog(
+        title: const Text('Privacy Policy'),
+        content: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(
+                'Welcome to Aero!\n\n'
+                'Before you continue, please read and accept our Privacy Policy.\n\n'
+                'Developer: Muhammad Usman\n'
+                'Student at Air University Islamabad, Pakistan\n\n'
+                'This app is developed as an educational project for demonstration purposes.\n\n',
+                style: TextStyle(fontSize: 14),
+              ),
+              RichText(
+                text: TextSpan(
+                  style: const TextStyle(fontSize: 14, color: AppTheme.silver),
+                  children: [
+                    const TextSpan(text: 'By continuing, you agree to our '),
+                    TextSpan(
+                      text: 'Privacy Policy',
+                      style: const TextStyle(
+                        color: AppTheme.accentBlue,
+                        decoration: TextDecoration.underline,
+                      ),
+                      recognizer: TapGestureRecognizer()
+                        ..onTap = () {
+                          _showFullPrivacyPolicy();
+                        },
+                    ),
+                    const TextSpan(text: ' and '),
+                    TextSpan(
+                      text: 'Terms of Service',
+                      style: const TextStyle(
+                        color: AppTheme.accentBlue,
+                        decoration: TextDecoration.underline,
+                      ),
+                      recognizer: TapGestureRecognizer()
+                        ..onTap = () {
+                          _showFullPrivacyPolicy();
+                        },
+                    ),
+                    const TextSpan(text: '.'),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              // User declined - close app
+              Navigator.of(context).pop();
+              // In production, you might want to exit the app here
+            },
+            child: const Text('Decline'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+            child: const Text('Accept & Continue'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showFullPrivacyPolicy() {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Privacy Policy'),
+        content: const SingleChildScrollView(
+          child: Text(
+            'PRIVACY POLICY FOR AERO APP\n\n'
+            'Developer: Muhammad Usman\n'
+            'Student at Air University Islamabad, Pakistan\n\n'
+            'Last updated: December 22, 2025\n\n'
+            'INTRODUCTION\n'
+            'Aero is a student project developed for educational purposes. '
+            'This app demonstrates ride-sharing functionality and is intended for academic evaluation only.\n\n'
+            'INFORMATION WE COLLECT\n'
+            '• Location data (for ride matching)\n'
+            '• Email and name (for account creation)\n'
+            '• Profile information\n\n'
+            'HOW WE USE YOUR INFORMATION\n'
+            '• To provide ride-sharing services\n'
+            '• To match riders with drivers\n'
+            '• To send notifications about rides\n\n'
+            'DATA SECURITY\n'
+            'We use Firebase services to securely store your data. '
+            'All data is encrypted and protected.\n\n'
+            'YOUR RIGHTS\n'
+            'You can request deletion of your data at any time.\n\n'
+            'CONTACT\n'
+            'For questions, contact: Muhammad Usman\n'
+            'This is a student project at Air University Islamabad, Pakistan.\n\n'
+            'By using this app, you consent to this privacy policy.',
+            style: TextStyle(fontSize: 12),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('Close'),
+          ),
+        ],
+      ),
+    );
   }
 
   Future<void> _handleEmailLogin() async {
@@ -97,6 +234,15 @@ class _LoginScreenState extends State<LoginScreen> {
                       Text(
                         'Ride Together, Save Together',
                         style: Theme.of(context).textTheme.bodyMedium,
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 8),
+                      // Developer info
+                      Text(
+                        'Developed by Muhammad Usman\nAir University Islamabad',
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: AppTheme.lightGrey.withOpacity(0.6),
+                        ),
                         textAlign: TextAlign.center,
                       ),
                       const SizedBox(height: 60),
@@ -199,6 +345,21 @@ class _LoginScreenState extends State<LoginScreen> {
                             child: const Text('Sign Up'),
                           ),
                         ],
+                      ),
+
+                      const SizedBox(height: 24),
+
+                      // Privacy Policy Link at bottom
+                      Center(
+                        child: TextButton(
+                          onPressed: _showFullPrivacyPolicy,
+                          child: const Text(
+                            'Privacy Policy',
+                            style: TextStyle(
+                              decoration: TextDecoration.underline,
+                            ),
+                          ),
+                        ),
                       ),
                     ],
                   ),

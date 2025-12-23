@@ -1,0 +1,156 @@
+PRIVACY POLICY FOR AERO APP
+============================
+
+Developer: Muhammad Usman
+Organization: Air University Islamabad, Pakistan
+App Name: Aero - Ride Sharing
+Last updated: December 22, 2025
+
+EDUCATIONAL PROJECT NOTICE
+---------------------------
+This application is developed as a student project for educational purposes only.
+It is intended for academic evaluation and demonstration of ride-sharing concepts.
+Developer: Muhammad Usman, Student at Air University Islamabad, Pakistan.
+
+INTRODUCTION
+------------
+Aero ("we", "our", or "us") is a student project application developed by Muhammad Usman,
+a student at Air University Islamabad, Pakistan. This app demonstrates ride-sharing
+functionality for academic purposes.
+
+INFORMATION WE COLLECT
+----------------------
+We collect the following types of information:
+
+1. Location Data
+   - We collect and process information about your actual location
+   - We use GPS, Wi-Fi, and mobile network data to provide ride-sharing services
+   - Location is used to match riders with drivers and calculate routes
+
+2. Personal Information
+   - Name, email address, and phone number
+   - Profile information you provide
+   - Authentication credentials (securely stored)
+
+3. Usage Data
+   - Information about how you use the app
+   - Device information (model, operating system, unique device identifiers)
+   - Log data (IP address, access times, pages viewed)
+
+HOW WE USE YOUR INFORMATION
+----------------------------
+We use the collected data for:
+- Providing and maintaining our ride-sharing service
+- Matching riders with available drivers
+- Notifying you about ride updates
+- Providing customer support
+- Improving our Service for academic evaluation
+- Monitoring usage and performance
+- Detecting, preventing, and addressing technical issues
+
+FIREBASE SERVICES
+------------------
+We use Firebase services provided by Google, which may collect:
+- Analytics data
+- Crash reports
+- Authentication information
+- Real-time database information
+- Cloud storage data
+
+For more information, see Google's Privacy Policy: https://policies.google.com/privacy
+
+DATA SHARING
+------------
+We do NOT sell your personal data to third parties.
+
+As this is an educational project:
+- Data may be reviewed by academic supervisors for evaluation purposes
+- Ride information is shared between participants of the same ride
+- No data is shared with commercial entities
+
+We may share minimal data with:
+- Other ride participants (name, profile picture for the specific ride)
+- Academic supervisors (for project evaluation - anonymized when possible)
+- Legal authorities when required by law
+
+SECURITY
+--------
+We value your trust and use commercially acceptable means to protect your personal data:
+- All data is encrypted in transit and at rest
+- Firebase security rules protect your information
+- Authentication is required for all operations
+- However, no method of transmission over the internet is 100% secure
+
+YOUR RIGHTS
+-----------
+You have the right to:
+- Access your personal data stored in the app
+- Correct inaccurate data through your profile
+- Request deletion of your data
+- Withdraw consent for data processing
+- Contact the developer for any privacy concerns
+
+To exercise these rights, contact: Muhammad Usman (developer)
+
+DATA RETENTION
+--------------
+- Account data: Retained while your account is active
+- Ride history: Retained for service functionality
+- You can request deletion at any time
+- Data may be retained for academic evaluation purposes (anonymized)
+
+CHILDREN'S PRIVACY
+------------------
+Our Service is not intended for anyone under the age of 13. We do not knowingly
+collect personal information from children under 13.
+
+LOCATION DATA
+-------------
+Location permissions are required for:
+- Finding your current position for ride pickup
+- Matching you with nearby rides
+- Navigation and route planning
+- Real-time ride tracking
+
+You can disable location services, but core app functionality will be limited.
+
+THIRD-PARTY SERVICES
+--------------------
+This app uses the following third-party services:
+- Firebase (Google) - Backend services
+- Google Sign-In - Authentication
+- Google Maps - Location services
+
+Please review their privacy policies for more information.
+
+CHANGES TO THIS POLICY
+----------------------
+We may update our Privacy Policy from time to time. We will notify you of any
+changes by posting the new Privacy Policy in the app and updating the "Last updated" date.
+
+Your continued use of the Service after changes indicates acceptance of the updated policy.
+
+CONTACT US
+----------
+If you have questions about this Privacy Policy, contact us at:
+
+Developer: Muhammad Usman
+Institution: Air University Islamabad, Pakistan
+Project: Aero - Ride Sharing (Student Project)
+Purpose: Academic Demonstration
+
+Note: This is an educational project developed for demonstration purposes only.
+
+GOVERNING LAW
+-------------
+This Privacy Policy is governed by the laws of Pakistan.
+
+CONSENT
+-------
+By using our Service, you acknowledge that you have read and understood this
+Privacy Policy and agree to its terms.
+
+---
+Aero - Ride Sharing App
+Educational Project by Muhammad Usman
+Air University Islamabad, Pakistan
