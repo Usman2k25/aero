@@ -5,6 +5,7 @@ import '../../providers/auth_provider.dart';
 import '../../models/ride_model.dart';
 import '../../models/location_model.dart';
 import '../../services/location_service.dart';
+import '../../services/location_autocomplete_service.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/validators.dart';
 import '../../widgets/loading_overlay.dart';
@@ -21,27 +22,91 @@ class _CreateRideScreenState extends State<CreateRideScreen> {
   final _destinationController = TextEditingController();
   final _seatsController = TextEditingController();
   final _notesController = TextEditingController();
+  final _destinationFocusNode = FocusNode();
 
   LocationModel? _pickupLocation;
   LocationModel? _dropLocation;
   String _pickupAddress = 'Fetching location...';
   DateTime _selectedDateTime = DateTime.now().add(const Duration(hours: 1));
   bool _isLoadingLocation = false;
+  bool _isLoadingSuggestions = false;
+  List<LocationSuggestion> _locationSuggestions = [];
+  bool _showSuggestions = false;
 
   final LocationService _locationService = LocationService();
+  final LocationAutocompleteService _autocompleteService = LocationAutocompleteService();
 
   @override
   void initState() {
     super.initState();
     _getCurrentLocation();
+    _destinationController.addListener(_onDestinationChanged);
+    _destinationFocusNode.addListener(() {
+      if (!_destinationFocusNode.hasFocus) {
+        setState(() {
+          _showSuggestions = false;
+        });
+      }
+    });
   }
 
   @override
   void dispose() {
+    _destinationController.removeListener(_onDestinationChanged);
     _destinationController.dispose();
     _seatsController.dispose();
     _notesController.dispose();
+    _destinationFocusNode.dispose();
     super.dispose();
+  }
+
+  void _onDestinationChanged() {
+    final query = _destinationController.text.trim();
+    if (query.length >= 3) {
+      _fetchLocationSuggestions(query);
+    } else {
+      setState(() {
+        _locationSuggestions = [];
+        _showSuggestions = false;
+      });
+    }
+  }
+
+  Future<void> _fetchLocationSuggestions(String query) async {
+    setState(() {
+      _isLoadingSuggestions = true;
+      _showSuggestions = true;
+    });
+
+    try {
+      final suggestions = await _autocompleteService.getLocationSuggestions(query);
+      if (mounted) {
+        setState(() {
+          _locationSuggestions = suggestions;
+          _isLoadingSuggestions = false;
+        });
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _locationSuggestions = [];
+          _isLoadingSuggestions = false;
+        });
+      }
+    }
+  }
+
+  void _onSuggestionSelected(LocationSuggestion suggestion) {
+    setState(() {
+      _destinationController.text = suggestion.shortName;
+      _dropLocation = LocationModel(
+        latitude: suggestion.latitude,
+        longitude: suggestion.longitude,
+      );
+      _showSuggestions = false;
+      _locationSuggestions = [];
+    });
+    _destinationFocusNode.unfocus();
   }
 
   Future<void> _getCurrentLocation() async {
@@ -123,10 +188,20 @@ class _CreateRideScreenState extends State<CreateRideScreen> {
       return;
     }
 
+    // If already set from suggestions, skip
+    if (_dropLocation != null) {
+      return;
+    }
+
     try {
-      // For demo purposes, we'll use a simple offset from pickup location
-      // In production, you'd use proper geocoding or map selection
-      if (_pickupLocation != null) {
+      // Try to geocode the entered address
+      final location = await _locationService.getCoordinatesFromAddress(destination);
+      if (location != null) {
+        setState(() {
+          _dropLocation = location;
+        });
+      } else if (_pickupLocation != null) {
+        // Fallback: use offset from pickup
         setState(() {
           _dropLocation = LocationModel(
             latitude: _pickupLocation!.latitude + 0.05,
@@ -135,7 +210,15 @@ class _CreateRideScreenState extends State<CreateRideScreen> {
         });
       }
     } catch (e) {
-      _showError('Failed to set drop location');
+      // Fallback: use offset from pickup
+      if (_pickupLocation != null) {
+        setState(() {
+          _dropLocation = LocationModel(
+            latitude: _pickupLocation!.latitude + 0.05,
+            longitude: _pickupLocation!.longitude + 0.05,
+          );
+        });
+      }
     }
   }
 
@@ -251,19 +334,85 @@ class _CreateRideScreenState extends State<CreateRideScreen> {
                     ),
                     const SizedBox(height: 24),
 
-                    // Destination
+                    // Destination with Autocomplete
                     Text(
                       'Destination',
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                     const SizedBox(height: 8),
-                    TextFormField(
-                      controller: _destinationController,
-                      decoration: const InputDecoration(
-                        hintText: 'Enter destination (e.g., DHA Phase 5, Karachi)',
-                        prefixIcon: Icon(Icons.location_on),
-                      ),
-                      validator: (value) => Validators.validateRequired(value, 'Destination'),
+                    Column(
+                      children: [
+                        TextFormField(
+                          controller: _destinationController,
+                          focusNode: _destinationFocusNode,
+                          decoration: InputDecoration(
+                            hintText: 'Enter destination (e.g., DHA Phase 5, Karachi)',
+                            prefixIcon: const Icon(Icons.location_on),
+                            suffixIcon: _isLoadingSuggestions
+                                ? const Padding(
+                                    padding: EdgeInsets.all(12.0),
+                                    child: SizedBox(
+                                      width: 20,
+                                      height: 20,
+                                      child: CircularProgressIndicator(strokeWidth: 2),
+                                    ),
+                                  )
+                                : null,
+                          ),
+                          validator: (value) => Validators.validateRequired(value, 'Destination'),
+                          onTap: () {
+                            if (_locationSuggestions.isNotEmpty) {
+                              setState(() {
+                                _showSuggestions = true;
+                              });
+                            }
+                          },
+                        ),
+                        // Suggestions dropdown
+                        if (_showSuggestions && _locationSuggestions.isNotEmpty)
+                          Container(
+                            margin: const EdgeInsets.only(top: 4),
+                            decoration: BoxDecoration(
+                              color: AppTheme.cardDark,
+                              borderRadius: BorderRadius.circular(12),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withOpacity(0.3),
+                                  blurRadius: 8,
+                                  offset: const Offset(0, 4),
+                                ),
+                              ],
+                            ),
+                            child: ListView.separated(
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemCount: _locationSuggestions.length,
+                              separatorBuilder: (context, index) => const Divider(height: 1),
+                              itemBuilder: (context, index) {
+                                final suggestion = _locationSuggestions[index];
+                                return ListTile(
+                                  leading: const Icon(
+                                    Icons.location_on,
+                                    color: AppTheme.accentBlue,
+                                    size: 20,
+                                  ),
+                                  title: Text(
+                                    suggestion.shortName,
+                                    style: const TextStyle(fontSize: 14),
+                                  ),
+                                  subtitle: Text(
+                                    suggestion.displayName,
+                                    style: const TextStyle(fontSize: 11),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  dense: true,
+                                  onTap: () => _onSuggestionSelected(suggestion),
+                                );
+                              },
+                            ),
+                          ),
+                      ],
                     ),
                     const SizedBox(height: 24),
 

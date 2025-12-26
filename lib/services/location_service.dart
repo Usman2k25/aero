@@ -3,6 +3,34 @@ import 'package:geocoding/geocoding.dart';
 import '../models/location_model.dart';
 
 class LocationService {
+  // Request and check permissions proactively
+  Future<bool> ensureLocationPermission() async {
+    // Check if location services are enabled
+    bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+    if (!serviceEnabled) {
+      // Location services are not enabled, request user to enable it
+      return await Geolocator.openLocationSettings();
+    }
+
+    // Check permissions
+    LocationPermission permission = await Geolocator.checkPermission();
+
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+      if (permission == LocationPermission.denied) {
+        return false;
+      }
+    }
+
+    if (permission == LocationPermission.deniedForever) {
+      // Permissions are permanently denied, open settings
+      await Geolocator.openAppSettings();
+      return false;
+    }
+
+    return true;
+  }
+
   // Check if location services are enabled
   Future<bool> isLocationServiceEnabled() async {
     return await Geolocator.isLocationServiceEnabled();
@@ -40,9 +68,24 @@ class LocationService {
         throw 'Location permissions are permanently denied. Please enable them in settings.';
       }
 
-      // Get current position
+      // Get current position with proper settings
+      const locationSettings = LocationSettings(
+        accuracy: LocationAccuracy.high,
+        timeLimit: Duration(seconds: 10),
+      );
+
       Position position = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high,
+        locationSettings: locationSettings,
+      ).timeout(
+        const Duration(seconds: 10),
+        onTimeout: () async {
+          // If timeout, try to get last known position
+          Position? lastPosition = await Geolocator.getLastKnownPosition();
+          if (lastPosition != null) {
+            return lastPosition;
+          }
+          throw 'Location request timed out. Please try again.';
+        },
       );
 
       return LocationModel(
@@ -117,4 +160,3 @@ class LocationService {
     }
   }
 }
-

@@ -94,20 +94,36 @@ class AuthService {
       if (userCredential.user != null) {
         final snapshot = await _dbRef.child('users/${userCredential.user!.uid}').get();
 
+        // Get Google profile photo URL
+        final googlePhotoUrl = userCredential.user!.photoURL;
+
         if (!snapshot.exists) {
-          // Create new user document
+          // Create new user document with Google photo
           final userModel = UserModel(
             uid: userCredential.user!.uid,
             name: userCredential.user!.displayName ?? 'User',
             email: userCredential.user!.email ?? '',
-            photoUrl: userCredential.user!.photoURL,
+            photoUrl: googlePhotoUrl,
             createdAt: DateTime.now(),
           );
 
           await _dbRef.child('users/${userCredential.user!.uid}').set(userModel.toMap());
           return userModel;
         } else {
+          // Update existing user with Google photo if they don't have a custom one
           final data = snapshot.value as Map<dynamic, dynamic>;
+          final existingPhotoUrl = data['photoUrl'] as String?;
+
+          // Always use Google photo when signing in with Google
+          // unless user has uploaded a custom photo (base64)
+          if (existingPhotoUrl == null ||
+              (existingPhotoUrl.startsWith('http') && !existingPhotoUrl.startsWith('data:image'))) {
+            await _dbRef.child('users/${userCredential.user!.uid}').update({
+              'photoUrl': googlePhotoUrl,
+            });
+            data['photoUrl'] = googlePhotoUrl;
+          }
+
           return UserModel.fromMap(data);
         }
       }

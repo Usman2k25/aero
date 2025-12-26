@@ -123,5 +123,20 @@ class AuthProvider with ChangeNotifier {
     _errorMessage = null;
     notifyListeners();
   }
-}
 
+  // Refresh user data from database
+  Future<void> refreshUser() async {
+    if (_user == null) return;
+
+    try {
+      final updatedUser = await _authService.getUserData(_user!.uid);
+      if (updatedUser != null) {
+        _user = updatedUser;
+        notifyListeners();
+      }
+    } catch (e) {
+      // Silently fail, keep existing user data
+      print('Failed to refresh user: $e');
+    }
+  }
+}

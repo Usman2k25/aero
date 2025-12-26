@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/ride_provider.dart';
+import '../../services/location_service.dart';
 import '../map/map_screen.dart';
 import '../ride/all_rides_screen.dart';
 import '../ride/my_rides_screen.dart';
@@ -15,7 +16,7 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   int _currentIndex = 0;
 
   final List<Widget> _screens = [
@@ -28,10 +29,41 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _initializeApp();
   }
 
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // When app resumes from background, refresh location if needed
+    if (state == AppLifecycleState.resumed) {
+      final rideProvider = Provider.of<RideProvider>(context, listen: false);
+      rideProvider.initializeLocation();
+    }
+  }
+
   Future<void> _initializeApp() async {
+    // Request location permission first
+    final locationService = LocationService();
+    final hasPermission = await locationService.ensureLocationPermission();
+
+    if (!hasPermission && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Location permission is required for this app to work properly'),
+          backgroundColor: AppTheme.accentRed,
+          duration: Duration(seconds: 4),
+        ),
+      );
+    }
+
+    // Initialize location and rides
     final rideProvider = Provider.of<RideProvider>(context, listen: false);
     await rideProvider.initializeLocation();
     rideProvider.listenToAllRides();
@@ -88,4 +120,3 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
-

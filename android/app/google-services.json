@@ -15,6 +15,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "138164685456-71j4j45n35busb5jftot9pjs1a337fgf.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.aero",
+            "certificate_hash": "005998fd1b922e6a468109acb3005e0301e9d074"
+          }
+        },
+        {
           "client_id": "138164685456-v7ljpgubnglf6ldo24apspjad027bc4l.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
